@@ -1,0 +1,11 @@
+{
+  "browser": "159.0.4402.72",
+  "renderer": "Headless Chromium / SwiftShader software WebGL",
+  "viewport": "1366 × 768, DPR 1",
+  "mode": "Watch, cold DNS, camera follow, 1×",
+  "seconds": 60.45689999990462,
+  "frames": 122,
+  "meanMs": 495.5483606549559,
+  "p50Ms": 499.70000000001164,
+  "p95Ms": 632.8999999999942
+}

@@ -1,0 +1,1397 @@
+{
+  "cold": [
+    {
+      "event": "E001",
+      "step": 1,
+      "simMs": 1,
+      "protocol": "Browser",
+      "from": "PC",
+      "to": "PC",
+      "action": "Submit local search",
+      "fields": {
+        "host": "search.example",
+        "query": "River Park opening hours"
+      }
+    },
+    {
+      "event": "E002",
+      "step": 2,
+      "simMs": 2,
+      "protocol": "DNS",
+      "from": "PC",
+      "to": "PC",
+      "action": "Select configured resolver",
+      "fields": {
+        "resolver": "198.51.100.53",
+        "Local prefix": "192.168.10.0/24",
+        "Next hop": "192.168.10.1",
+        "Cache": "empty"
+      }
+    },
+    {
+      "event": "E003",
+      "step": 3,
+      "simMs": 3,
+      "protocol": "ARP",
+      "from": "PC",
+      "to": "AP",
+      "action": "Who owns 192.168.10.1?",
+      "fields": {
+        "Destination MAC": "ff:ff:ff:ff:ff:ff",
+        "Sender MAC": "02:53:43:00:00:01"
+      }
+    },
+    {
+      "event": "E004",
+      "step": 3,
+      "simMs": 4,
+      "protocol": "ARP",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the broadcast to Ethernet",
+      "fields": {}
+    },
+    {
+      "event": "E005",
+      "step": 3,
+      "simMs": 5,
+      "protocol": "ARP",
+      "from": "SW",
+      "to": "GW",
+      "action": "Flood the LAN broadcast",
+      "fields": {}
+    },
+    {
+      "event": "E006",
+      "step": 3,
+      "simMs": 6,
+      "protocol": "ARP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Reply with gateway hardware address",
+      "fields": {
+        "Gateway MAC": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E007",
+      "step": 4,
+      "simMs": 7,
+      "protocol": "DNS",
+      "from": "PC",
+      "to": "AP",
+      "action": "Send question over Wi-Fi",
+      "fields": {
+        "name": "search.example",
+        "type": "A",
+        "AP receiver": "02:53:43:00:00:02",
+        "LAN destination": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E008",
+      "step": 4,
+      "simMs": 8,
+      "protocol": "DNS",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the question onto Ethernet",
+      "fields": {
+        "Source MAC": "02:53:43:00:00:01",
+        "Destination MAC": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E009",
+      "step": 4,
+      "simMs": 9,
+      "protocol": "DNS",
+      "from": "SW",
+      "to": "GW",
+      "action": "Forward on learned gateway port",
+      "fields": {
+        "Port": "gateway0"
+      }
+    },
+    {
+      "event": "E010",
+      "step": 5,
+      "simMs": 10,
+      "protocol": "UDP",
+      "from": "GW",
+      "to": "ONT",
+      "action": "Translate DNS datagram",
+      "fields": {
+        "Inside": "192.168.10.20:53000",
+        "Outside": "192.0.2.2:40000",
+        "Destination": "198.51.100.53:53"
+      }
+    },
+    {
+      "event": "E011",
+      "step": 5,
+      "simMs": 11,
+      "protocol": "Optical",
+      "from": "ONT",
+      "to": "R1",
+      "action": "Carry the frame over fibre",
+      "fields": {}
+    },
+    {
+      "event": "E012",
+      "step": 5,
+      "simMs": 12,
+      "protocol": "IPv4",
+      "from": "R1",
+      "to": "DNS",
+      "action": "Deliver to resolver subnet",
+      "fields": {
+        "prefix": "198.51.100.0/24"
+      }
+    },
+    {
+      "event": "E013",
+      "step": 6,
+      "simMs": 16,
+      "protocol": "DNS",
+      "from": "DNS",
+      "to": "DNS",
+      "action": "Query the simulated root",
+      "fields": {
+        "referral": ".example"
+      }
+    },
+    {
+      "event": "E014",
+      "step": 6,
+      "simMs": 20,
+      "protocol": "DNS",
+      "from": "DNS",
+      "to": "DNS",
+      "action": "Follow top-level delegation",
+      "fields": {
+        "referral": "search.example"
+      }
+    },
+    {
+      "event": "E015",
+      "step": 6,
+      "simMs": 24,
+      "protocol": "DNS",
+      "from": "DNS",
+      "to": "DNS",
+      "action": "Read authoritative A record",
+      "fields": {
+        "address": "203.0.113.80",
+        "Lifetime": "300 s"
+      }
+    },
+    {
+      "event": "E016",
+      "step": 6,
+      "simMs": 25,
+      "protocol": "UDP",
+      "from": "DNS",
+      "to": "GW",
+      "action": "Return A record to translated port",
+      "fields": {
+        "destination": "192.0.2.2:40000"
+      }
+    },
+    {
+      "event": "E017",
+      "step": 6,
+      "simMs": 26,
+      "protocol": "DNS",
+      "from": "GW",
+      "to": "PC",
+      "action": "Reverse UDP mapping and deliver answer",
+      "fields": {
+        "address": "203.0.113.80",
+        "Lifetime": "300 s"
+      }
+    },
+    {
+      "event": "E018",
+      "step": 7,
+      "simMs": 27,
+      "protocol": "TCP",
+      "from": "PC",
+      "to": "AP",
+      "action": "Mark first connection request",
+      "fields": {
+        "source": "192.168.10.20:51514",
+        "destination": "203.0.113.80:443",
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E019",
+      "step": 7,
+      "simMs": 27.2,
+      "protocol": "TCP",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the marked SYN",
+      "fields": {
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E020",
+      "step": 7,
+      "simMs": 27.4,
+      "protocol": "TCP",
+      "from": "SW",
+      "to": "GW",
+      "action": "Forward the marked SYN",
+      "fields": {
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E021",
+      "step": 8,
+      "simMs": 27.525,
+      "protocol": "IPv4",
+      "from": "GW",
+      "to": "R1",
+      "action": "Forward marked SYN to R1",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.168.10.20:51514",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 64,
+        "TTL out": 63,
+        "Matched prefix": "0.0.0.0/0",
+        "Next hop": "192.0.2.1",
+        "Ingress": "lan0",
+        "Egress": "wan0",
+        "Frame in": "02:53:43:00:00:01 → 02:53:43:00:00:03",
+        "Frame out": "02:53:43:00:00:04 → 02:53:43:00:00:05",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E022",
+      "step": 8,
+      "simMs": 27.65,
+      "protocol": "IPv4",
+      "from": "R1",
+      "to": "R2",
+      "action": "Forward marked SYN to R2",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.0.2.2:40001",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 63,
+        "TTL out": 62,
+        "Matched prefix": "203.0.113.0/24",
+        "Next hop": "10.0.0.2",
+        "Ingress": "access0",
+        "Egress": "core0",
+        "Frame in": "02:53:43:00:00:04 → 02:53:43:00:00:05",
+        "Frame out": "02:53:43:00:00:06 → 02:53:43:00:00:07",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E023",
+      "step": 8,
+      "simMs": 27.775,
+      "protocol": "IPv4",
+      "from": "R2",
+      "to": "R3",
+      "action": "Forward marked SYN to R3",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.0.2.2:40001",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 62,
+        "TTL out": 61,
+        "Matched prefix": "203.0.113.0/24",
+        "Next hop": "10.0.0.6",
+        "Ingress": "west0",
+        "Egress": "east0",
+        "Frame in": "02:53:43:00:00:06 → 02:53:43:00:00:07",
+        "Frame out": "02:53:43:00:00:08 → 02:53:43:00:00:09",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E024",
+      "step": 8,
+      "simMs": 27.9,
+      "protocol": "IPv4",
+      "from": "R3",
+      "to": "WEB",
+      "action": "Forward marked SYN to WEB",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.0.2.2:40001",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 61,
+        "TTL out": 60,
+        "Matched prefix": "203.0.113.0/24",
+        "Next hop": "203.0.113.80",
+        "Ingress": "west0",
+        "Egress": "lan0",
+        "Frame in": "02:53:43:00:00:08 → 02:53:43:00:00:09",
+        "Frame out": "02:53:43:00:00:0a → 02:53:43:00:00:0b",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E025",
+      "step": 9,
+      "simMs": 28.9,
+      "protocol": "TCP",
+      "from": "WEB",
+      "to": "R3",
+      "action": "Originate SYN–ACK",
+      "fields": {
+        "source": "203.0.113.80:443",
+        "destination": "192.0.2.2:40001",
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E026",
+      "step": 9,
+      "simMs": 29.025,
+      "protocol": "TCP",
+      "from": "R3",
+      "to": "R2",
+      "action": "Return SYN–ACK to R2",
+      "fields": {
+        "TTL": 63,
+        "destination": "192.0.2.2:40001"
+      }
+    },
+    {
+      "event": "E027",
+      "step": 9,
+      "simMs": 29.15,
+      "protocol": "TCP",
+      "from": "R2",
+      "to": "R1",
+      "action": "Return SYN–ACK to R1",
+      "fields": {
+        "TTL": 62,
+        "destination": "192.0.2.2:40001"
+      }
+    },
+    {
+      "event": "E028",
+      "step": 9,
+      "simMs": 29.275,
+      "protocol": "TCP",
+      "from": "R1",
+      "to": "GW",
+      "action": "Return SYN–ACK to GW",
+      "fields": {
+        "TTL": 61,
+        "destination": "192.0.2.2:40001"
+      }
+    },
+    {
+      "event": "E029",
+      "step": 9,
+      "simMs": 29.4,
+      "protocol": "TCP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Return SYN–ACK to PC",
+      "fields": {
+        "TTL": 60,
+        "destination": "192.168.10.20:51514"
+      }
+    },
+    {
+      "event": "E030",
+      "step": 9,
+      "simMs": 30.4,
+      "protocol": "TCP",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Acknowledge server sequence",
+      "fields": {
+        "source": "192.168.10.20:51514",
+        "destination": "203.0.113.80:443"
+      }
+    },
+    {
+      "event": "E031",
+      "step": 10,
+      "simMs": 31.4,
+      "protocol": "TLS",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Send ClientHello",
+      "fields": {
+        "version": "TLS 1.3",
+        "ALPN": "h2"
+      }
+    },
+    {
+      "event": "E032",
+      "step": 10,
+      "simMs": 32.4,
+      "protocol": "TLS",
+      "from": "WEB",
+      "to": "PC",
+      "action": "Send ServerHello and certificate",
+      "fields": {
+        "identity": "search.example"
+      }
+    },
+    {
+      "event": "E033",
+      "step": 10,
+      "simMs": 33.4,
+      "protocol": "TLS",
+      "from": "PC",
+      "to": "PC",
+      "action": "Validate service identity",
+      "fields": {
+        "trust": "Simulated lab trust anchor"
+      }
+    },
+    {
+      "event": "E034",
+      "step": 10,
+      "simMs": 34.4,
+      "protocol": "TLS",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Complete handshake",
+      "fields": {
+        "application": "HTTP/2"
+      }
+    },
+    {
+      "event": "E035",
+      "step": 11,
+      "simMs": 35.4,
+      "protocol": "HTTP/2",
+      "from": "PC",
+      "to": "GW",
+      "action": "Send protected search request",
+      "fields": {
+        "method": "GET",
+        "query": "River Park opening hours"
+      }
+    },
+    {
+      "event": "E036",
+      "step": 11,
+      "simMs": 36.4,
+      "protocol": "TLS",
+      "from": "R2",
+      "to": "R3",
+      "action": "Forward encrypted application data",
+      "fields": {
+        "destination": "203.0.113.80:443",
+        "payload": "Protected bytes"
+      }
+    },
+    {
+      "event": "E037",
+      "step": 12,
+      "simMs": 37.4,
+      "protocol": "HTTP/2",
+      "from": "WEB",
+      "to": "WEB",
+      "action": "Rank local index and assemble response",
+      "fields": {
+        "query": "River Park opening hours",
+        "matches": 2,
+        "status": 200
+      }
+    },
+    {
+      "event": "E038",
+      "step": 13,
+      "simMs": 38.4,
+      "protocol": "TCP",
+      "from": "WEB",
+      "to": "R3",
+      "action": "Send response segment 1",
+      "fields": {
+        "bytes": 210,
+        "sequence": 1
+      }
+    },
+    {
+      "event": "E039",
+      "step": 13,
+      "simMs": 38.525,
+      "protocol": "TCP",
+      "from": "R3",
+      "to": "R2",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E040",
+      "step": 13,
+      "simMs": 38.65,
+      "protocol": "TCP",
+      "from": "R2",
+      "to": "R1",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E041",
+      "step": 13,
+      "simMs": 38.775,
+      "protocol": "TCP",
+      "from": "R1",
+      "to": "GW",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E042",
+      "step": 13,
+      "simMs": 38.9,
+      "protocol": "TCP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.168.10.20:51514",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E043",
+      "step": 13,
+      "simMs": 39.9,
+      "protocol": "TCP",
+      "from": "WEB",
+      "to": "R3",
+      "action": "Send response segment 2",
+      "fields": {
+        "bytes": 210,
+        "sequence": 211
+      }
+    },
+    {
+      "event": "E044",
+      "step": 13,
+      "simMs": 40.025,
+      "protocol": "TCP",
+      "from": "R3",
+      "to": "R2",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E045",
+      "step": 13,
+      "simMs": 40.15,
+      "protocol": "TCP",
+      "from": "R2",
+      "to": "R1",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E046",
+      "step": 13,
+      "simMs": 40.275,
+      "protocol": "TCP",
+      "from": "R1",
+      "to": "GW",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E047",
+      "step": 13,
+      "simMs": 40.4,
+      "protocol": "TCP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.168.10.20:51514",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E048",
+      "step": 13,
+      "simMs": 41.4,
+      "protocol": "TCP",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Acknowledge complete byte stream",
+      "fields": {
+        "ack": 421
+      }
+    },
+    {
+      "event": "E049",
+      "step": 14,
+      "simMs": 42.4,
+      "protocol": "HTTP/2",
+      "from": "PC",
+      "to": "PC",
+      "action": "Render search results",
+      "fields": {
+        "matches": 2,
+        "Delivered bytes": 420
+      }
+    }
+  ],
+  "warm": [
+    {
+      "event": "E001",
+      "step": 1,
+      "simMs": 1,
+      "protocol": "Browser",
+      "from": "PC",
+      "to": "PC",
+      "action": "Submit local search",
+      "fields": {
+        "host": "search.example",
+        "query": "River Park opening hours"
+      }
+    },
+    {
+      "event": "E002",
+      "step": 2,
+      "simMs": 2,
+      "protocol": "DNS",
+      "from": "PC",
+      "to": "PC",
+      "action": "Browser DNS cache hit",
+      "fields": {
+        "resolver": "198.51.100.53",
+        "Local prefix": "192.168.10.0/24",
+        "Next hop": "192.168.10.1",
+        "Cache": "valid"
+      }
+    },
+    {
+      "event": "E003",
+      "step": 3,
+      "simMs": 3,
+      "protocol": "ARP",
+      "from": "PC",
+      "to": "AP",
+      "action": "Who owns 192.168.10.1?",
+      "fields": {
+        "Destination MAC": "ff:ff:ff:ff:ff:ff",
+        "Sender MAC": "02:53:43:00:00:01"
+      }
+    },
+    {
+      "event": "E004",
+      "step": 3,
+      "simMs": 4,
+      "protocol": "ARP",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the broadcast to Ethernet",
+      "fields": {}
+    },
+    {
+      "event": "E005",
+      "step": 3,
+      "simMs": 5,
+      "protocol": "ARP",
+      "from": "SW",
+      "to": "GW",
+      "action": "Flood the LAN broadcast",
+      "fields": {}
+    },
+    {
+      "event": "E006",
+      "step": 3,
+      "simMs": 6,
+      "protocol": "ARP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Reply with gateway hardware address",
+      "fields": {
+        "Gateway MAC": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E007",
+      "step": 4,
+      "simMs": 7,
+      "protocol": "Cache",
+      "from": "PC",
+      "to": "PC",
+      "action": "Cached address bypasses the DNS question",
+      "fields": {}
+    },
+    {
+      "event": "E008",
+      "step": 5,
+      "simMs": 8,
+      "protocol": "Cache",
+      "from": "GW",
+      "to": "GW",
+      "action": "No DNS datagram or UDP mapping required",
+      "fields": {}
+    },
+    {
+      "event": "E009",
+      "step": 6,
+      "simMs": 9,
+      "protocol": "Cache",
+      "from": "PC",
+      "to": "PC",
+      "action": "Reuse browser address record • 270 s remaining",
+      "fields": {}
+    },
+    {
+      "event": "E010",
+      "step": 7,
+      "simMs": 10,
+      "protocol": "TCP",
+      "from": "PC",
+      "to": "AP",
+      "action": "Mark first connection request",
+      "fields": {
+        "source": "192.168.10.20:51514",
+        "destination": "203.0.113.80:443",
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E011",
+      "step": 7,
+      "simMs": 10.2,
+      "protocol": "TCP",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the marked SYN",
+      "fields": {
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E012",
+      "step": 7,
+      "simMs": 10.4,
+      "protocol": "TCP",
+      "from": "SW",
+      "to": "GW",
+      "action": "Forward the marked SYN",
+      "fields": {
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E013",
+      "step": 8,
+      "simMs": 10.525,
+      "protocol": "IPv4",
+      "from": "GW",
+      "to": "R1",
+      "action": "Forward marked SYN to R1",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.168.10.20:51514",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 64,
+        "TTL out": 63,
+        "Matched prefix": "0.0.0.0/0",
+        "Next hop": "192.0.2.1",
+        "Ingress": "lan0",
+        "Egress": "wan0",
+        "Frame in": "02:53:43:00:00:01 → 02:53:43:00:00:03",
+        "Frame out": "02:53:43:00:00:04 → 02:53:43:00:00:05",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E014",
+      "step": 8,
+      "simMs": 10.65,
+      "protocol": "IPv4",
+      "from": "R1",
+      "to": "R2",
+      "action": "Forward marked SYN to R2",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.0.2.2:40001",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 63,
+        "TTL out": 62,
+        "Matched prefix": "203.0.113.0/24",
+        "Next hop": "10.0.0.2",
+        "Ingress": "access0",
+        "Egress": "core0",
+        "Frame in": "02:53:43:00:00:04 → 02:53:43:00:00:05",
+        "Frame out": "02:53:43:00:00:06 → 02:53:43:00:00:07",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E015",
+      "step": 8,
+      "simMs": 10.775,
+      "protocol": "IPv4",
+      "from": "R2",
+      "to": "R3",
+      "action": "Forward marked SYN to R3",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.0.2.2:40001",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 62,
+        "TTL out": 61,
+        "Matched prefix": "203.0.113.0/24",
+        "Next hop": "10.0.0.6",
+        "Ingress": "west0",
+        "Egress": "east0",
+        "Frame in": "02:53:43:00:00:06 → 02:53:43:00:00:07",
+        "Frame out": "02:53:43:00:00:08 → 02:53:43:00:00:09",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E016",
+      "step": 8,
+      "simMs": 10.9,
+      "protocol": "IPv4",
+      "from": "R3",
+      "to": "WEB",
+      "action": "Forward marked SYN to WEB",
+      "fields": {
+        "Destination": "203.0.113.80:443",
+        "Source in": "192.0.2.2:40001",
+        "Source out": "192.0.2.2:40001",
+        "TTL in": 61,
+        "TTL out": 60,
+        "Matched prefix": "203.0.113.0/24",
+        "Next hop": "203.0.113.80",
+        "Ingress": "west0",
+        "Egress": "lan0",
+        "Frame in": "02:53:43:00:00:08 → 02:53:43:00:00:09",
+        "Frame out": "02:53:43:00:00:0a → 02:53:43:00:00:0b",
+        "Queue": "0 packets",
+        "Link rate": "1 Gbit/s"
+      }
+    },
+    {
+      "event": "E017",
+      "step": 9,
+      "simMs": 11.9,
+      "protocol": "TCP",
+      "from": "WEB",
+      "to": "R3",
+      "action": "Originate SYN–ACK",
+      "fields": {
+        "source": "203.0.113.80:443",
+        "destination": "192.0.2.2:40001",
+        "TTL": 64
+      }
+    },
+    {
+      "event": "E018",
+      "step": 9,
+      "simMs": 12.025,
+      "protocol": "TCP",
+      "from": "R3",
+      "to": "R2",
+      "action": "Return SYN–ACK to R2",
+      "fields": {
+        "TTL": 63,
+        "destination": "192.0.2.2:40001"
+      }
+    },
+    {
+      "event": "E019",
+      "step": 9,
+      "simMs": 12.15,
+      "protocol": "TCP",
+      "from": "R2",
+      "to": "R1",
+      "action": "Return SYN–ACK to R1",
+      "fields": {
+        "TTL": 62,
+        "destination": "192.0.2.2:40001"
+      }
+    },
+    {
+      "event": "E020",
+      "step": 9,
+      "simMs": 12.275,
+      "protocol": "TCP",
+      "from": "R1",
+      "to": "GW",
+      "action": "Return SYN–ACK to GW",
+      "fields": {
+        "TTL": 61,
+        "destination": "192.0.2.2:40001"
+      }
+    },
+    {
+      "event": "E021",
+      "step": 9,
+      "simMs": 12.4,
+      "protocol": "TCP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Return SYN–ACK to PC",
+      "fields": {
+        "TTL": 60,
+        "destination": "192.168.10.20:51514"
+      }
+    },
+    {
+      "event": "E022",
+      "step": 9,
+      "simMs": 13.4,
+      "protocol": "TCP",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Acknowledge server sequence",
+      "fields": {
+        "source": "192.168.10.20:51514",
+        "destination": "203.0.113.80:443"
+      }
+    },
+    {
+      "event": "E023",
+      "step": 10,
+      "simMs": 14.4,
+      "protocol": "TLS",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Send ClientHello",
+      "fields": {
+        "version": "TLS 1.3",
+        "ALPN": "h2"
+      }
+    },
+    {
+      "event": "E024",
+      "step": 10,
+      "simMs": 15.4,
+      "protocol": "TLS",
+      "from": "WEB",
+      "to": "PC",
+      "action": "Send ServerHello and certificate",
+      "fields": {
+        "identity": "search.example"
+      }
+    },
+    {
+      "event": "E025",
+      "step": 10,
+      "simMs": 16.4,
+      "protocol": "TLS",
+      "from": "PC",
+      "to": "PC",
+      "action": "Validate service identity",
+      "fields": {
+        "trust": "Simulated lab trust anchor"
+      }
+    },
+    {
+      "event": "E026",
+      "step": 10,
+      "simMs": 17.4,
+      "protocol": "TLS",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Complete handshake",
+      "fields": {
+        "application": "HTTP/2"
+      }
+    },
+    {
+      "event": "E027",
+      "step": 11,
+      "simMs": 18.4,
+      "protocol": "HTTP/2",
+      "from": "PC",
+      "to": "GW",
+      "action": "Send protected search request",
+      "fields": {
+        "method": "GET",
+        "query": "River Park opening hours"
+      }
+    },
+    {
+      "event": "E028",
+      "step": 11,
+      "simMs": 19.4,
+      "protocol": "TLS",
+      "from": "R2",
+      "to": "R3",
+      "action": "Forward encrypted application data",
+      "fields": {
+        "destination": "203.0.113.80:443",
+        "payload": "Protected bytes"
+      }
+    },
+    {
+      "event": "E029",
+      "step": 12,
+      "simMs": 20.4,
+      "protocol": "HTTP/2",
+      "from": "WEB",
+      "to": "WEB",
+      "action": "Rank local index and assemble response",
+      "fields": {
+        "query": "River Park opening hours",
+        "matches": 2,
+        "status": 200
+      }
+    },
+    {
+      "event": "E030",
+      "step": 13,
+      "simMs": 21.4,
+      "protocol": "TCP",
+      "from": "WEB",
+      "to": "R3",
+      "action": "Send response segment 1",
+      "fields": {
+        "bytes": 210,
+        "sequence": 1
+      }
+    },
+    {
+      "event": "E031",
+      "step": 13,
+      "simMs": 21.525,
+      "protocol": "TCP",
+      "from": "R3",
+      "to": "R2",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E032",
+      "step": 13,
+      "simMs": 21.65,
+      "protocol": "TCP",
+      "from": "R2",
+      "to": "R1",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E033",
+      "step": 13,
+      "simMs": 21.775,
+      "protocol": "TCP",
+      "from": "R1",
+      "to": "GW",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E034",
+      "step": 13,
+      "simMs": 21.9,
+      "protocol": "TCP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Forward response segment 1",
+      "fields": {
+        "destination": "192.168.10.20:51514",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E035",
+      "step": 13,
+      "simMs": 22.9,
+      "protocol": "TCP",
+      "from": "WEB",
+      "to": "R3",
+      "action": "Send response segment 2",
+      "fields": {
+        "bytes": 210,
+        "sequence": 211
+      }
+    },
+    {
+      "event": "E036",
+      "step": 13,
+      "simMs": 23.025,
+      "protocol": "TCP",
+      "from": "R3",
+      "to": "R2",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E037",
+      "step": 13,
+      "simMs": 23.15,
+      "protocol": "TCP",
+      "from": "R2",
+      "to": "R1",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E038",
+      "step": 13,
+      "simMs": 23.275,
+      "protocol": "TCP",
+      "from": "R1",
+      "to": "GW",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.0.2.2:40001",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E039",
+      "step": 13,
+      "simMs": 23.4,
+      "protocol": "TCP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Forward response segment 2",
+      "fields": {
+        "destination": "192.168.10.20:51514",
+        "bytes": 210
+      }
+    },
+    {
+      "event": "E040",
+      "step": 13,
+      "simMs": 24.4,
+      "protocol": "TCP",
+      "from": "PC",
+      "to": "WEB",
+      "action": "Acknowledge complete byte stream",
+      "fields": {
+        "ack": 421
+      }
+    },
+    {
+      "event": "E041",
+      "step": 14,
+      "simMs": 25.4,
+      "protocol": "HTTP/2",
+      "from": "PC",
+      "to": "PC",
+      "action": "Render search results",
+      "fields": {
+        "matches": 2,
+        "Delivered bytes": 420
+      }
+    }
+  ],
+  "failure": [
+    {
+      "event": "E001",
+      "step": 1,
+      "simMs": 1,
+      "protocol": "Browser",
+      "from": "PC",
+      "to": "PC",
+      "action": "Submit local search",
+      "fields": {
+        "host": "search.example",
+        "query": "River Park opening hours"
+      }
+    },
+    {
+      "event": "E002",
+      "step": 2,
+      "simMs": 2,
+      "protocol": "DNS",
+      "from": "PC",
+      "to": "PC",
+      "action": "Select configured resolver",
+      "fields": {
+        "resolver": "198.51.100.53",
+        "Local prefix": "192.168.10.0/24",
+        "Next hop": "192.168.10.1",
+        "Cache": "empty"
+      }
+    },
+    {
+      "event": "E003",
+      "step": 3,
+      "simMs": 3,
+      "protocol": "ARP",
+      "from": "PC",
+      "to": "AP",
+      "action": "Who owns 192.168.10.1?",
+      "fields": {
+        "Destination MAC": "ff:ff:ff:ff:ff:ff",
+        "Sender MAC": "02:53:43:00:00:01"
+      }
+    },
+    {
+      "event": "E004",
+      "step": 3,
+      "simMs": 4,
+      "protocol": "ARP",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the broadcast to Ethernet",
+      "fields": {}
+    },
+    {
+      "event": "E005",
+      "step": 3,
+      "simMs": 5,
+      "protocol": "ARP",
+      "from": "SW",
+      "to": "GW",
+      "action": "Flood the LAN broadcast",
+      "fields": {}
+    },
+    {
+      "event": "E006",
+      "step": 3,
+      "simMs": 6,
+      "protocol": "ARP",
+      "from": "GW",
+      "to": "PC",
+      "action": "Reply with gateway hardware address",
+      "fields": {
+        "Gateway MAC": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E007",
+      "step": 4,
+      "simMs": 7,
+      "protocol": "DNS",
+      "from": "PC",
+      "to": "AP",
+      "action": "Send question over Wi-Fi",
+      "fields": {
+        "name": "search.example",
+        "type": "A",
+        "AP receiver": "02:53:43:00:00:02",
+        "LAN destination": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E008",
+      "step": 4,
+      "simMs": 8,
+      "protocol": "DNS",
+      "from": "AP",
+      "to": "SW",
+      "action": "Bridge the question onto Ethernet",
+      "fields": {
+        "Source MAC": "02:53:43:00:00:01",
+        "Destination MAC": "02:53:43:00:00:03"
+      }
+    },
+    {
+      "event": "E009",
+      "step": 4,
+      "simMs": 9,
+      "protocol": "DNS",
+      "from": "SW",
+      "to": "GW",
+      "action": "Forward on learned gateway port",
+      "fields": {
+        "Port": "gateway0"
+      }
+    },
+    {
+      "event": "E010",
+      "step": 5,
+      "simMs": 10,
+      "protocol": "UDP",
+      "from": "GW",
+      "to": "ONT",
+      "action": "Translate DNS datagram",
+      "fields": {
+        "Inside": "192.168.10.20:53000",
+        "Outside": "192.0.2.2:40000",
+        "Destination": "198.51.100.53:53"
+      }
+    },
+    {
+      "event": "E011",
+      "step": 5,
+      "simMs": 11,
+      "protocol": "Optical",
+      "from": "ONT",
+      "to": "R1",
+      "action": "Carry the frame over fibre",
+      "fields": {}
+    },
+    {
+      "event": "E012",
+      "step": 5,
+      "simMs": 12,
+      "protocol": "IPv4",
+      "from": "R1",
+      "to": "DNS",
+      "action": "Deliver to resolver subnet",
+      "fields": {
+        "prefix": "198.51.100.0/24"
+      }
+    },
+    {
+      "event": "E013",
+      "step": 6,
+      "simMs": 252,
+      "protocol": "DNS",
+      "from": "DNS",
+      "to": "PC",
+      "action": "Resolver timed out",
+      "fields": {
+        "outcome": "Name resolution timed out. The browser has no service address."
+      }
+    }
+  ]
+}

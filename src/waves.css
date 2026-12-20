@@ -1,0 +1,107 @@
+.shell.wave-layout {
+  display: block;
+}
+.wave-layout main {
+  max-width: 1350px;
+}
+#waves {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 26%);
+  gap: 16px;
+}
+#waves article,
+#waves aside {
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+  min-width: 0;
+}
+#waves canvas {
+  display: block;
+  width: 100%;
+  border-radius: 7px;
+  background: #10191b;
+  margin: 12px 0;
+}
+#waves label {
+  display: block;
+  margin-bottom: 15px;
+  color: #c3d1ca;
+  font-size: 13px;
+}
+#waves input[type='range'],
+#waves select {
+  width: 100%;
+  display: block;
+  margin: 6px 0;
+  accent-color: var(--mint);
+}
+#waves select {
+  background: #101719;
+  border: 1px solid #465552;
+  border-radius: 5px;
+  padding: 9px;
+  color: white;
+}
+#waves input {
+  accent-color: var(--mint);
+}
+#waves output {
+  float: right;
+  color: var(--mint);
+  font: 12px var(--mono);
+}
+#waves .wave-strip,
+.wave-buttons {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.wave-strip b {
+  font-size: 20px;
+  margin-right: auto;
+}
+.wave-buttons button {
+  flex: 1;
+  background: #253032;
+  border-radius: 5px;
+  padding: 9px;
+  font-size: 12px;
+}
+.wave-buttons [aria-pressed='true'] {
+  background: #2a5146;
+  color: #a2f5d7;
+}
+#waves details {
+  margin-top: 15px;
+  color: #acbbb7;
+  line-height: 1.6;
+  font-size: 13px;
+}
+#waves summary {
+  cursor: pointer;
+}
+#reception,
+#budget {
+  color: var(--mint);
+  font-size: 13px;
+  line-height: 1.6;
+}
+@media (max-width: 750px) {
+  #waves {
+    grid-template-columns: 1fr;
+  }
+  #waves article,
+  #waves aside {
+    padding: 10px;
+  }
+  .wave-buttons button {
+    padding: 8px 3px;
+  }
+  .wave-strip b {
+    font-size: 16px;
+  }
+}

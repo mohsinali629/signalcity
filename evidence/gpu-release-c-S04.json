@@ -1,0 +1,12 @@
+{
+  "gpu": "ANGLE (Intel, Intel(R) UHD Graphics 620 (0x00003EA0) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "browser": "159.0.4402.55",
+  "viewport": "1366 × 768, DPR 1",
+  "frames": 1246,
+  "seconds": 30.3133,
+  "fps": 41.10406983073436,
+  "medianMs": 16.89999999999418,
+  "p95Ms": 33.70000000001164,
+  "stops": 7,
+  "following": true
+}

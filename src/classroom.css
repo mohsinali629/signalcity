@@ -1,0 +1,101 @@
+#investigation {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px;
+  margin-top: 14px;
+  border-radius: 9px;
+}
+#investigation h2 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+#investigation .trace-table {
+  font-size: 12px;
+}
+#investigation button {
+  color: var(--mint);
+}
+#report,
+#concepts {
+  display: grid;
+  gap: 8px;
+}
+#report input {
+  width: 100%;
+  padding: 10px;
+  background: #10191b;
+  color: white;
+  border: 1px solid var(--line);
+}
+#concepts button {
+  justify-content: flex-start;
+  padding: 6px;
+}
+#observations {
+  overflow-wrap: anywhere;
+}
+.presenting .rail,
+.presenting .trace,
+.presenting #experiment {
+  display: none;
+}
+.presenting .shell {
+  display: block;
+}
+.presenting .guide p,
+.presenting .facts,
+.presenting .guide button {
+  font-size: 17px;
+}
+.presenting .viewport {
+  height: 58vh;
+}
+@media (max-width: 690px) {
+  .top-status,
+  .release {
+    display: none;
+  }
+  .top {
+    justify-content: space-between;
+  }
+  #classroom {
+    font-size: 11px;
+  }
+  .intro #lesson {
+    max-width: 65vw;
+  }
+  .trace-controls {
+    gap: 5px;
+  }
+}
+@media print {
+  main,
+  .shell,
+  #drawer input,
+  #drawer button,
+  #concepts {
+    display: none !important;
+  }
+  dialog[open] {
+    position: static !important;
+    overflow: visible !important;
+    max-height: none !important;
+  }
+  #observations p {
+    break-inside: avoid;
+  }
+}
+
+/* Retain the transport and the current action above the projector bezel. */
+@media(min-width:821px) {
+  .presenting .top {height:49px}
+  .presenting main {padding:12px 18px 6px}
+  .presenting .intro {margin-bottom:12px}
+  .presenting .intro p,.presenting #investigation {display:none}
+  .presenting h1 {font-size:29px;margin:5px 0 0}
+  .presenting .workgrid {grid-template-columns:minmax(0,1fr) minmax(320px,28%)}
+  .presenting .viewport {height:clamp(285px,calc(100vh - 268px),78vh)}
+  .presenting .guide {height:clamp(398px,calc(100vh - 155px),calc(78vh + 113px))}
+  .presenting #guide-content {min-height:0;overflow:auto;padding:14px 16px 0}
+  .presenting #guide-action {padding:10px 15px}
+}

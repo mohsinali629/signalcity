@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#0e1415" />
+    <title>Signal City · Network learning lab</title>
+    <link rel="icon" href="./signal.svg" />
+  </head>
+  <body>
+    <a href="#workspace" class="skip">Skip to workspace</a>
+    <header class="top">
+      <a class="brand" href="./" aria-label="Signal City home"
+        ><img src="./signal.svg" alt="" />Signal<span>City</span></a
+      ><span class="brand-divider"></span
+      ><span class="product">Network learning lab</span>
+      <div class="top-status"><i class="dot"></i> System online</div>
+      <button class="outline" id="classroom">Classroom</button
+      ><span class="release">Release G</span>
+    </header>
+    <div class="shell">
+      <nav class="rail" aria-label="Workspace navigation">
+        <div class="navgroup">
+          <button class="navbtn active" data-nav="lab">
+            <i data-icon="city"></i><span>Lab</span></button
+          ><button class="navbtn" data-nav="topology">
+            <i data-icon="topology"></i><span>Topology</span></button
+          ><button class="navbtn" data-nav="devices">
+            <i data-icon="cpu"></i><span>Devices</span></button
+          ><button class="navbtn" data-nav="notes">
+            <i data-icon="book"></i><span>Notes</span>
+          </button>
+        </div>
+        <button class="navbtn" data-nav="help">
+          <i data-icon="help"></i><span>Help</span>
+        </button>
+      </nav>
+      <main id="workspace">
+        <div class="intro">
+          <div>
+            <div class="eyebrow crumb">
+              <label class="mint" for="lesson">NETWORK LAB</label><span>/</span
+              ><select id="lesson" aria-label="Choose lesson">
+                <option value="S01">S01 · Web search</option>
+                <option value="S02">S02 · Wi-Fi and DHCP</option>
+                <option value="S03">S03 · Fibre failure</option>
+                <option value="S04">S04 · IPv6 and QUIC</option>
+                <option value="S05">S05 · Red telephone booth</option>
+                <option value="S06">S06 · IP voice</option>
+                <option value="S07">S07 · Gateway call</option>
+                <option value="S08">S08 · LTE voice</option>
+                <option value="S09">S09 · Standalone 5G</option>
+                <option value="S10">S10 · Moving call</option>
+                <option value="S11">S11 · AM and FM radio</option>
+                <option value="S12">S12 · Wave propagation</option>
+                <option value="S13">S13 · Live television</option>
+                <option value="S14">S14 · Edge computing</option>
+                <option value="S15">S15 · Shared capacity</option>
+                <option value="S16">S16 · Programmable networks</option>
+                <option value="S17">S17 · Match day</option>
+              </select>
+            </div>
+            <h1>A web search across the river</h1>
+            <p>
+              Follow a search from Amina’s laptop to the campus data centre and
+              back.
+            </p>
+          </div>
+          <button class="outline setup" id="experiment">
+            <i data-icon="sliders"></i>Scenario settings
+          </button>
+        </div>
+        <section id="waves" hidden></section>
+        <div class="workgrid">
+          <section class="visual-col">
+            <div class="viewport" id="viewport">
+              <div class="scene" id="scene"></div>
+              <div class="labels" id="labels"></div>
+              <div id="diagram" hidden></div>
+              <div class="view-top">
+                <div class="glass views">
+                  <button data-view="city" class="chosen">
+                    <i data-icon="cube"></i>City view</button
+                  ><button data-view="topology">
+                    <i data-icon="topology"></i>Topology
+                  </button>
+                </div>
+                <button
+                  class="glass icon-btn"
+                  id="full"
+                  aria-label="Toggle fullscreen"
+                >
+                  <i data-icon="expand"></i>
+                </button>
+              </div>
+              <div class="scene-info">
+                <span class="live"><i class="dot"></i>LIVE VIEW</span
+                ><span id="district-caption">Riverside district</span>
+              </div>
+              <div class="mapbox" aria-label="City minimap">
+                <div class="maptitle"><i data-icon="map"></i> ROUTE MAP</div>
+                <svg
+                  viewBox="0 0 135 55"
+                  id="minimap"
+                  role="img"
+                  aria-label="West homes to east campus"
+                ></svg>
+              </div>
+              <div class="view-bottom">
+                <button class="glass follow" id="follow" aria-pressed="true">
+                  <i data-icon="focus"></i>Follow camera
+                  <span class="switch"></span>
+                </button>
+                <div class="preset-wrap">
+                  <button
+                    id="preset"
+                    class="glass icon-btn"
+                    aria-label="Camera presets"
+                    title="Camera presets"
+                  >
+                    <i data-icon="compass"></i>
+                  </button>
+                  <div id="presets" hidden></div>
+                </div>
+              </div>
+            </div>
+            <section class="transport">
+              <div class="transport-title">
+                <span class="eyebrow"
+                  ><i data-icon="timeline"></i> LESSON TIMELINE</span
+                ><span id="step-count" class="mono"></span>
+              </div>
+              <div id="timeline"></div>
+              <div class="controls">
+                <button class="play" id="play" aria-label="Play lesson">
+                  <i data-icon="play"></i></button
+                ><button
+                  class="bare"
+                  id="back"
+                  aria-label="Previous step"
+                  title="Previous step (←)"
+                >
+                  <i data-icon="back"></i></button
+                ><button
+                  class="bare"
+                  id="next"
+                  aria-label="Next step"
+                  title="Next step (→)"
+                >
+                  <i data-icon="next"></i></button
+                ><button
+                  class="bare"
+                  id="replay"
+                  aria-label="Replay step"
+                  title="Replay this step"
+                >
+                  <i data-icon="replay"></i></button
+                ><span class="ctl-sep"></span
+                ><select id="speed" aria-label="Playback speed">
+                  <option value=".25">0.25×</option>
+                  <option value=".5">0.5×</option>
+                  <option selected value="1">1×</option>
+                  <option value="2">2×</option>
+                  <option value="4">4×</option>
+                </select>
+                <div class="mode">
+                  <button id="step-mode" class="chosen">
+                    <i data-icon="steps"></i>Step by step</button
+                  ><button id="watch-mode"><i data-icon="eye"></i>Watch</button>
+                </div>
+              </div>
+            </section>
+          </section>
+          <aside class="guide">
+            <div class="panel-heading">
+              <h2><i data-icon="book"></i>Lesson guide</h2>
+              <span class="small-tag">S01</span>
+            </div>
+            <div id="guide-content" aria-live="polite"></div>
+            <div id="guide-action"></div>
+          </aside>
+        </div>
+        <section class="trace">
+          <div class="panel-heading">
+            <h2><i data-icon="terminal"></i>Event trace</h2>
+            <div class="trace-controls">
+              <span id="trace-count" class="mono"></span
+              ><button id="expand-trace" class="text-btn">
+                Expand<i data-icon="down"></i>
+              </button>
+            </div>
+          </div>
+          <div id="trace-body"></div>
+        </section>
+        <section id="investigation" hidden></section>
+        <section id="practice"></section>
+        <details id="delay-lab"></details>
+        <footer>
+          <span id="offline" role="status">Local server</span>
+          <span><i class="dot"></i> Local simulation</span
+          ><span>Illustrative timing · Compressed city scale</span>
+        </footer>
+      </main>
+    </div>
+    <dialog id="drawer">
+      <div class="modal-head">
+        <h2 id="modal-title"></h2>
+        <button class="bare" id="close" aria-label="Close dialog">
+          <i data-icon="close"></i>
+        </button>
+      </div>
+      <div id="modal-content"></div>
+    </dialog>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

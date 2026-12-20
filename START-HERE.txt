@@ -1,0 +1,10 @@
+Signal City classroom edition
+
+1. Extract the ZIP. Keep the dist folder beside serve-classroom.mjs.
+2. In that folder open a terminal and run node serve-classroom.mjs using Node.js 22.12 or later.
+3. Visit http://127.0.0.1:4173/ and wait for Offline assets ready. Keep the same browser profile and address.
+4. Select a lesson and choose Watch or Step by step. S11 and S12 use direct lab controls.
+5. For laptop graphics use Classroom > Low power. For software WebGL use Topology.
+6. Open CLASSROOM.md for teaching keys and REVIEW.md for the lesson-by-lesson checklist.
+
+If the preview is already running on port 4173 use node serve-classroom.mjs 4174 and visit http://127.0.0.1:4174/.
