@@ -148,7 +148,7 @@ i[data-icon] {
   min-height: calc(100vh - 66px);
 }
 
-a[href="minicity/index.html"] {
+a[href="/minicity/index.html"] {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -175,28 +175,28 @@ a[href="minicity/index.html"] {
     transition: all 0.3s ease;
 }
 
-a[href="minicity/index.html"] .outline {
+a[href="/minicity/index.html"] .outline {
     color: #00f5ff;
 }
 
-a[href="minicity/index.html"] .arrow {
+a[href="/minicity/index.html"] .arrow {
     font-size: 16px;
     transition: transform 0.3s ease;
 }
 
-a[href="minicity/index.html"]:hover {
+a[href="/minicity/index.html"]:hover {
     background: #123b43;
     box-shadow: 0 0 16px rgba(0, 245, 255, 0.4);
     transform: translateY(-2px);
 }
 
-a[href="minicity/index.html"]:hover .arrow {
+a[href="/minicity/index.html"]:hover .arrow {
     transform: translate(3px, -3px);
 }
 
 /* Tablet */
 @media (max-width: 768px) {
-    a[href="minicity/index.html"] {
+    a[href="/minicity/index.html"] {
         padding: 9px 12px;
         font-size: 12px;
         gap: 5px;
@@ -204,21 +204,21 @@ a[href="minicity/index.html"]:hover .arrow {
         border-radius: 7px;
     }
 
-    a[href="minicity/index.html"] .arrow {
+    a[href="/minicity/index.html"] .arrow {
         font-size: 14px;
     }
 }
 
 /* Small mobile */
 @media (max-width: 480px) {
-    a[href="minicity/index.html"] {
+    a[href="/minicity/index.html"] {
         padding: 8px 10px;
         font-size: 10px;
         gap: 4px;
         letter-spacing: 0.7px;
     }
 
-    a[href="minicity/index.html"] .arrow {
+    a[href="/minicity/index.html"] .arrow {
         font-size: 12px;
     }
 }
